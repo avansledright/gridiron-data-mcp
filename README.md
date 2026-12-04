@@ -12,7 +12,7 @@ https://api.gridirondata.com/mcp
 
 - **Transport:** Streamable HTTP.
 - **Auth:** sign in with a GridIron Data account over OAuth, or send an API key as `Authorization: Bearer <key>`.
-- **Free plan:** [get a free key](https://www.gridirondata.com/pages/signup.html) (no credit card). It covers player lookups and this week's projections, 50 requests a month. Every plan's key works with the MCP server; the plan decides which tools answer.
+- **Free plan:** [get a free key](https://www.gridirondata.com/pages/signup.html) (no credit card). It covers player lookups, this week's projections and last week's box scores, 250 requests a month. Every plan's key works with the MCP server; the plan decides which tools answer.
 
 <!-- mcp-name: io.github.avansledright/gridiron-data -->
 
@@ -69,7 +69,7 @@ export GRIDIRON_API_KEY=...    # free key: https://www.gridirondata.com/pages/si
 python examples/agent.py "Is Josh Allen a top-5 QB in PPR this week?"
 ```
 
-Each question uses a few of the free plan's 50 monthly requests. To give the agent more tools (stats, snaps, news, rest-of-season projections), upgrade the same key to Basic and add functions for those endpoints from the [API docs](https://www.gridirondata.com/pages/docs.html).
+Each question uses a few of the free plan's 250 monthly requests. The free key also returns last week's box scores (`/stats/{player_id}/{season}`) if you want to add a tool for them. For more (every week of stats, snaps, news, rest-of-season projections), upgrade the same key to Basic and add functions for those endpoints from the [API docs](https://www.gridirondata.com/pages/docs.html).
 
 ## Tools
 
@@ -85,7 +85,7 @@ Each question uses a few of the free plan's 50 monthly requests. To give the age
 | `get_ros_projections` | Rest-of-season projections | Basic |
 | `get_schedule` | Regular-season schedule with scores | Basic |
 | `get_byes` | Bye weeks by team | Basic |
-| `get_player_stats` | Weekly and season stats, 2020 to the current season | Basic |
+| `get_player_stats` | Weekly and season stats, 2020 to the current season | Free (last week's box scores); Basic for the rest |
 | `get_deviations` | Boom/bust: actual vs projected | Basic |
 | `get_snap_share` | Weekly snap share and role trend | Basic |
 | `get_matchups` | A player's history against an opponent | Basic |

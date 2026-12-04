@@ -5,8 +5,9 @@
     export GRIDIRON_API_KEY=...    # free key: https://www.gridirondata.com/pages/signup.html
     python agent.py "Is Josh Allen a top-5 QB in PPR this week?"
 
-Uses only what the free plan covers (player lookups and the current week's projections).
-The free plan is 50 requests a month; each question uses a handful.
+Uses player lookups and the current week's projections, both on the free plan
+(which also includes last week's box scores). The free plan is 250 requests a month;
+each question uses a handful.
 """
 import json, os, sys
 import urllib.error, urllib.parse, urllib.request
